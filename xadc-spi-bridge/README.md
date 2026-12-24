@@ -12,7 +12,8 @@ values plotted on a PC.
 <img src="docs/scope_sck_vs_ss.png" alt="Scope capture: SCK (yellow) and SS (blue)" width="44%"/>
 </p>
 
-The captures show SCK at 500 Hz (yellow) with MOSI or SS (blue).
+The captures show SCK at 500 Hz (yellow) with MOSI or SS (blue). The MOSI trace
+is the debug constant `0x0F`.
 Demo clip: [`docs/demo.mp4`](docs/demo.mp4).
 
 ## How it works
@@ -24,7 +25,7 @@ Demo clip: [`docs/demo.mp4`](docs/demo.mp4).
   byte.
 - `spi_leader_transmitter.v` (56 lines) divides the 100 MHz clock to a
   500 Hz SCK, lowers SS, shifts 8 bits out MSB first on falling SCK edges,
-  then raises SS. It is a hand-written state machine, not an IP core.
+  then raises SS. It is a small state machine, not an IP core.
 - `arduino/spi_receiver.ino` reads the lines in software: it waits for SS
   to go low, samples MOSI on each rising SCK edge with `digitalRead()`, and
   prints the byte at 9600 baud.
@@ -40,6 +41,13 @@ Demo clip: [`docs/demo.mp4`](docs/demo.mp4).
 | Analog in | JXADC J3 (+), K3 (−) | |
 
 The FPGA drives 3.3 V into the Arduino's inputs, which read it as high.
+
+## Known issues
+
+- The transmitter reads the ADC byte bit by bit while the ADC keeps updating it,
+  so one received byte can mix bits of two samples. Copying the byte at the start
+  of the frame would fix it.
+- Both top files define `XADCdemo`. Add only one of them to a project.
 
 ## Not included
 
