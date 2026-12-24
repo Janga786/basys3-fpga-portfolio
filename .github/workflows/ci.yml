@@ -1,0 +1,37 @@
+name: lint and simulate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  simulate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog and Verilator
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends iverilog verilator
+      - name: Lint the keyboard path, the serial transmitter, the LCD driver and the traffic lights
+        run: |
+          lint() { verilator --lint-only -Wall -Wno-DECLFILENAME -Wno-WIDTH -Wno-CASEINCOMPLETE -Wno-UNUSED "$@"; }
+          lint --top-module USB_keyboard_uart_top usb-keyboard-uart/src/{ps2_keyboard_rx,scancode_to_ascii,uart_tx_ctrl,top_keyboard_to_uart}.v
+          lint --top-module SPI_leader_transmitter xadc-spi-bridge/src/spi_leader_transmitter.v
+          lint --top-module LCD_driver lcd-driver/src/lcd_driver.v
+          for m in trafficlight trafficlight_rush trafficlight_fsm trafficlight_fsm_rush trafficlight_fsm_switch; do
+            lint --top-module "$m" traffic-light-fsm/src/traffic_light_*.v
+          done
+      - name: Type seven keys into the keyboard path and read them back from the UART
+        run: |
+          iverilog -g2005 -s tb_USB_keyboard_uart -o kb.vvp usb-keyboard-uart/src/*.v
+          vvp kb.vvp | grep -a -oE 'UART: 0x[0-9a-f]{2}' | tee got.txt
+          printf 'UART: 0x%s\n' 61 62 31 20 0d 68 69 | diff - got.txt
+      - name: Run the traffic-light bench and check that both roads are never green or yellow together
+        run: |
+          iverilog -g2005 -s trafficlight_tb -o tl.vvp traffic-light-fsm/src/*.v
+          vvp tl.vvp | tee tl.txt
+          test "$(grep -c 'led=' tl.txt)" -gt 20
+          ! grep -E 'led=(1..|.1.)(1..|.1.)' tl.txt
