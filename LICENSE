@@ -20,8 +20,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The following files carry Xilinx, Inc. copyright headers. They are not
-covered by the MIT License above; their own header terms apply:
+The files listed below are not covered by the MIT License above.
+
+1. Xilinx PicoBlaze files. They carry Xilinx, Inc. copyright headers, which
+call the files "confidential and proprietary" and state that the header "is not
+a license". The header terms apply and the headers must stay in place:
 
   picoblaze-softcore/src/kcpsm6.v
   picoblaze-softcore/src/kcpsm6_design_template.v
@@ -31,3 +34,37 @@ covered by the MIT License above; their own header terms apply:
   pmod-oled-system/src/ROM_form.v
   pmod-oled-system/src/top.v          (assembler-generated program ROM)
   pmod-oled-system/src/btn_rom.v      (assembler-generated program ROM)
+
+2. Textbook files, from Pong P. Chu, "FPGA Prototyping by Verilog Examples"
+(John Wiley & Sons, 2008). Neither the files nor the book's web page state a
+license for this code, so the rights stay with the author and the publisher.
+Each file is in picoblaze-softcore/src/ and pmod-oled-system/src/, except the
+last one, which is only in picoblaze-softcore/src/:
+
+  debounce.v                (Listing 6.2, unchanged)
+  seven_segment_mux.v       (Listing 4.13, unchanged)
+  pico_btn.v                (Listing 17.2, modified)
+  btn_rom.psm               (Listing 17.1, modified)
+  btn_rom_section3.psm      (Listing 17.1, modified)
+
+3. Digilent files. These four constraint files start from an older version of
+the Basys 3 master XDC, which Digilent publishes in
+https://github.com/Digilent/digilent-xdc under the same MIT terms as above, with
+the notice "Copyright (c) 2017 Digilent":
+
+  lcd-driver/constraints/basys3.xdc
+  usb-keyboard-uart/constraints/basys3_keyboard_to_seven_segment.xdc
+  usb-keyboard-uart/constraints/basys3_keyboard_to_uart.xdc
+  xadc-spi-bridge/constraints/basys3.xdc
+
+These two take the module header and the XADC instance from XADCdemo.v in
+https://github.com/Digilent/Basys-3-XADC, which has no license file:
+
+  xadc-spi-bridge/src/xadc_spi_top.v
+  xadc-spi-bridge/src/xadc_spi_top_task2.v
+
+This one uses the state names and most signal names of UART_TX_CTRL.vhd in
+https://github.com/Digilent/Basys-3-GPIO (Copyright 2011 Digilent, Inc.), which
+has no license file:
+
+  usb-keyboard-uart/src/uart_tx_ctrl.v
