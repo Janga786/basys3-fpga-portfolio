@@ -2,7 +2,7 @@
 // Changes from Demo 1:
 //   1. LCD_driver_static uses init[3]=8'h0C (display ON, cursor OFF, blink OFF)
 //      instead of 8'h0F (cursor ON, blink ON) for steady display
-//   2. Displays a fixed message "CE433 Basys 3    " (no cursor blinking)
+//   2. Displays a fixed message "CE433 Lab 6     " (no cursor blinking)
 
 module task2_top(clk, reset, rs, en, data_out);
 
@@ -35,7 +35,7 @@ LCD_driver_static lcd1(
 assign data_in = character;
 
 // Set the fixed display text
-// Display: "CE433 Basys 3     "
+// Display: "CE433 Lab 6     "
 initial begin
     data[0]  = "C";
     data[1]  = "E";
