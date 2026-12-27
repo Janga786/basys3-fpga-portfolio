@@ -1,4 +1,5 @@
 // Top: PS/2 keyboard input → ASCII translation → UART output.
+module USB_keyboard_uart_top(clk, PS2Clk, PS2Data, RsTx, led);
     input clk, PS2Clk, PS2Data;
     output RsTx;
     output [15:0] led;

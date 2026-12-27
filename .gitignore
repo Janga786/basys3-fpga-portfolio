@@ -23,6 +23,10 @@ fsm_encoding.os
 *.bit          # large; built artefacts shouldn't go in git
 *.ltx
 
+# ---- Icarus Verilog output ----------------------------------------------
+*.vvp
+*.vcd
+
 # ---- Vim swap files (gvim used in this course) -------------------------
 *.swp
 *.swo

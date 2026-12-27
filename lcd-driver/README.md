@@ -1,6 +1,6 @@
 # 16x2 Character LCD Driver
 
-A Verilog driver for a 16x2 HD44780-type character LCD, written for CE 433
+A Verilog driver for a 16x2 HD44780-type character LCD, built for CE 433
 labs, with four lab top-level modules that use it.
 
 ## The driver (`src/lcd_driver.v`)
@@ -17,19 +17,27 @@ labs, with four lab top-level modules that use it.
 
 ## Top-levels
 
-| File | Module | What it shows |
-| --- | --- | --- |
-| `top_static_message.v` | `task1_top` | A word picked by `sw[7:0]` (for example `ACCION`, `MOVIMIENTO`). |
-| `top_switch_display.v` | `task2_top` | A fixed message, `CE433 Basys 3`, with the cursor off (its own copy of the driver uses `0x0C`). |
-| `top_button_message.v` | `task3_top` | `Hello !!`, written as ASCII hex codes. |
-| `top_adder_visualiser.v` | `task4_top` | Two signed 3-bit numbers from the switches, add or subtract, with the result, using `adder.v`. |
+- `top_static_message.v` (`task1_top`): A word picked by `sw[7:0]` (for example
+  `ACCION`, `MOVIMIENTO`).
+- `top_switch_display.v` (`task2_top`): A fixed message, `CE433 Lab 6`, with the
+  cursor off (its own copy of the driver uses `0x0C`).
+- `top_button_message.v` (`task3_top`): `Hello !!`, stored as ASCII hex codes.
+- `top_adder_visualiser.v` (`task4_top`): Two signed 3-bit numbers from the
+  switches, add or subtract, with the result, using `adder.v`.
 
-The file names do not match the contents in every case; the table follows
-the code.
+The file names do not match the contents in every case; this list follows
+the code. `task3_top` and `task4_top` use `LCD_driver_static`, which is in
+`top_switch_display.v`, so keep that file in the project.
 
 ## Wiring
 
 From `constraints/basys3.xdc`: D0 to D7 on JA (J1, L2, J2, G2, H1, K2, H2,
 G3), EN on JB1 (A14), RS on JB3 (B15), reset on the centre button (U18).
-The XDC has no switch pins, so `task1_top` and `task4_top` need `sw[7:0]`
-added (see [`../docs/basys3_pinout.md`](../docs/basys3_pinout.md)).
+The switch pins are in the XDC but commented out: uncomment `sw[0]` to `sw[7]`
+for `task1_top` and `task4_top`.
+
+## Not checked
+
+The repository has no record of the LCD running on the board. The traffic-light
+labs also use the names `task1_top` to `task4_top`, so the two folders cannot
+share a Vivado project.
