@@ -32,7 +32,7 @@ a license". The header terms apply and the headers must stay in place:
   picoblaze-softcore/src/top.v        (assembler-generated program ROM)
   pmod-oled-system/src/kcpsm6_design_template.v
   pmod-oled-system/src/ROM_form.v
-  pmod-oled-system/src/top.v          (assembler-generated program ROM)
+  picoblaze-interrupts/src/prog.v     (assembler-generated program ROM)
   pmod-oled-system/src/btn_rom.v      (assembler-generated program ROM)
 
 2. Textbook files, from Pong P. Chu, "FPGA Prototyping by Verilog Examples"
