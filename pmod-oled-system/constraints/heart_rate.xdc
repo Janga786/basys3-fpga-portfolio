@@ -1,0 +1,73 @@
+## Basys 3 pins for top_heart_rate.v
+set_property SEVERITY {Warning} [get_drc_checks BIVC-1]
+
+# Clock signal
+set_property PACKAGE_PIN W5 [get_ports CLK]
+set_property IOSTANDARD LVCMOS33 [get_ports CLK]
+create_clock -period 10.000 -name sys_clk_pin -waveform {0.000 5.000} -add [get_ports CLK]
+
+## Switches
+set_property PACKAGE_PIN V17 [get_ports {RST}]
+set_property IOSTANDARD LVCMOS33 [get_ports {RST}]
+
+## Pmod Header JC - Arduino SPI output
+set_property PACKAGE_PIN K17 [get_ports {spi_mosi}]
+set_property IOSTANDARD LVCMOS33 [get_ports {spi_mosi}]
+set_property PACKAGE_PIN M18 [get_ports {spi_ss}]
+set_property IOSTANDARD LVCMOS33 [get_ports {spi_ss}]
+set_property PACKAGE_PIN N17 [get_ports {spi_sck}]
+set_property IOSTANDARD LVCMOS33 [get_ports {spi_sck}]
+
+## Pmod Header JB - PmodOLED
+set_property PACKAGE_PIN A14 [get_ports {CS}]
+set_property IOSTANDARD LVCMOS33 [get_ports {CS}]
+set_property PACKAGE_PIN A16 [get_ports {SDIN}]
+set_property IOSTANDARD LVCMOS33 [get_ports {SDIN}]
+set_property PACKAGE_PIN B16 [get_ports {SCLK}]
+set_property IOSTANDARD LVCMOS33 [get_ports {SCLK}]
+set_property PACKAGE_PIN A15 [get_ports {DC}]
+set_property IOSTANDARD LVCMOS33 [get_ports {DC}]
+set_property PACKAGE_PIN A17 [get_ports {RES}]
+set_property IOSTANDARD LVCMOS33 [get_ports {RES}]
+set_property PACKAGE_PIN C15 [get_ports {VBAT}]
+set_property IOSTANDARD LVCMOS33 [get_ports {VBAT}]
+set_property PACKAGE_PIN C16 [get_ports {VDD}]
+set_property IOSTANDARD LVCMOS33 [get_ports {VDD}]
+
+## LEDs
+set_property PACKAGE_PIN U16 [get_ports {led[0]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[0]}]
+set_property PACKAGE_PIN E19 [get_ports {led[1]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[1]}]
+set_property PACKAGE_PIN U19 [get_ports {led[2]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[2]}]
+set_property PACKAGE_PIN V19 [get_ports {led[3]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[3]}]
+set_property PACKAGE_PIN W18 [get_ports {led[4]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[4]}]
+set_property PACKAGE_PIN U15 [get_ports {led[5]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[5]}]
+set_property PACKAGE_PIN U14 [get_ports {led[6]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[6]}]
+set_property PACKAGE_PIN V14 [get_ports {led[7]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[7]}]
+set_property PACKAGE_PIN V13 [get_ports {led[8]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[8]}]
+set_property PACKAGE_PIN V3 [get_ports {led[9]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[9]}]
+set_property PACKAGE_PIN W3 [get_ports {led[10]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[10]}]
+set_property PACKAGE_PIN U3 [get_ports {led[11]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[11]}]
+set_property PACKAGE_PIN P3 [get_ports {led[12]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[12]}]
+set_property PACKAGE_PIN N3 [get_ports {led[13]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[13]}]
+set_property PACKAGE_PIN P1 [get_ports {led[14]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[14]}]
+set_property PACKAGE_PIN L1 [get_ports {led[15]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led[15]}]
+
+## XADC analog inputs - override IP default LVCMOS18 to match bank
+set_property IOSTANDARD LVCMOS33 [get_ports vauxp6]
+set_property IOSTANDARD LVCMOS33 [get_ports vauxn6]

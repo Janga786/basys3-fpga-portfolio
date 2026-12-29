@@ -35,3 +35,14 @@ jobs:
           vvp tl.vvp | tee tl.txt
           test "$(grep -c 'led=' tl.txt)" -gt 20
           ! grep -E 'led=(1..|.1.)(1..|.1.)' tl.txt
+      - name: Run the interrupt counter's program on the PicoBlaze core
+        run: |
+          git init -q unisim
+          git -C unisim fetch -q --depth 1 https://github.com/Xilinx/XilinxUnisimLibrary 1c8e05fd1e9a79ceb8b996a0996674122eed086f
+          git -C unisim checkout -q FETCH_HEAD
+          U=unisim/verilog/src
+          iverilog -g2012 -y "$U/unisims" -s tb_interrupts -s glbl -o irq.vvp "$U/glbl.v" \
+            picoblaze-interrupts/sim/*.v picoblaze-interrupts/src/top_pulse_counter.v \
+            picoblaze-interrupts/src/prog.v picoblaze-softcore/src/kcpsm6.v
+          vvp irq.vvp | tee irq.txt
+          grep -qx PASS irq.txt
