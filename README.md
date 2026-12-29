@@ -12,7 +12,7 @@ board; their folders have photos, scope captures and demo clips. There is no boa
 here for the LCD driver, the traffic lights or the keyboard path.
 
 <p align="center">
-<img src="pmod-oled-system/docs/oled_text.jpg" alt="Basys 3 driving a Digilent PmodOLED" width="46%"/>
+<img src="pmod-oled-system/docs/heart_rate.jpg" alt="Heart-rate monitor on a Basys 3, with 80 BPM on the OLED" width="46%"/>
 &nbsp;
 <img src="xadc-spi-bridge/docs/scope_sck_vs_ss.png" alt="Oscilloscope capture of SCK and SS from the XADC link" width="46%"/>
 </p>

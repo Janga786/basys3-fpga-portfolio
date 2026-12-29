@@ -7,13 +7,13 @@ waveform on a Digilent PmodOLED. The raw samples also go to an Arduino, which
 plots them on a PC.
 
 <p align="center">
-<img src="docs/oled_text.jpg" alt="Basys 3 driving a PmodOLED with a character test" width="70%"/>
+<img src="docs/heart_rate.jpg" alt="Basys 3 with a PmodOLED that reads HR: 80 BPM" width="70%"/>
 </p>
 
 Demo clips (video only):
 
-- [`docs/demo_heart_rate.mp4`](docs/demo_heart_rate.mp4): pulse sensor on
-  a finger, BPM on the OLED, waveform plotted on a PC.
+- [`docs/demo_heart_rate.mp4`](docs/demo_heart_rate.mp4): heart rate
+  on the OLED, and the samples plotted on a PC. The sensor itself is not clearly in view.
 - [`docs/demo_oled_xadc.mp4`](docs/demo_oled_xadc.mp4): an earlier step. A 1 Hz
   sine from a function generator goes into the XADC and shows on the LEDs.
 
@@ -68,6 +68,10 @@ bench is not in the repository.
 
 ## Known issues
 
+- The reading is not smoothed, so it jumps from beat to beat. In the clip it goes
+  between 72 and 97 BPM within a few seconds. I never compared it with another
+  monitor.
+- The waveform on the OLED comes out nearly flat. It is easier to see on the PC.
 - The first number shown is 72, a starting value in the firmware. A measured
   number appears at the second beat.
 - A second threshold crossing less than 256 ms after a beat is not counted, but
